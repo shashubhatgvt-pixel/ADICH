@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chemistry Starter - First 50 Elements</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="credit-note">Developed by Aditya</div>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Chemistry starter</p>
+        <h1>First 50 Elements</h1>
+        <p class="subtitle">Periodic facts, valency, isotopes, shells, orbitals, quantum numbers, bonds, rules, notation, and worked chemistry methods in one study app.</p>
+      </div>
+      <div class="header-stat">
+        <span>50</span>
+        <small>elements</small>
+      </div>
+    </header>
+
+    <main>
+      <nav class="section-nav" aria-label="Study sections">
+        <a class="active-tab" href="#elements" data-page="elements">Elements</a>
+        <a href="#definitions" data-page="definitions">Definitions</a>
+        <a href="#howto" data-page="howto">How to calculate</a>
+        <a href="#bonds" data-page="bonds">Bonds</a>
+        <a href="#rules" data-page="rules">Rules</a>
+        <a href="#exceptions" data-page="exceptions">Exceptions</a>
+        <a href="#diagrams" data-page="diagrams">Diagrams</a>
+        <a href="#formula" data-page="formula">Formula diagram</a>
+        <a href="#quiz" data-page="quiz">Quiz</a>
+        <a href="#chatbot" data-page="chatbot">Ask Chemistry</a>
+      </nav>
+
+      <section class="tool-band" data-page-panel="elements">
+        <div class="search-wrap">
+          <label for="searchInput">Search element</label>
+          <input id="searchInput" type="search" placeholder="Name, symbol, atomic number, block...">
+        </div>
+        <div class="filter-wrap" aria-label="Element block filters">
+          <button class="chip active" data-filter="all">All</button>
+          <button class="chip" data-filter="s">s block</button>
+          <button class="chip" data-filter="p">p block</button>
+          <button class="chip" data-filter="d">d block</button>
+        </div>
+      </section>
+
+      <section id="elements" class="layout page-panel" data-page-panel="elements">
+        <div>
+          <div class="section-title">
+            <h2>Periodic Table</h2>
+            <p>Tap an element to inspect details.</p>
+          </div>
+          <div id="periodicGrid" class="periodic-grid" aria-live="polite"></div>
+        </div>
+
+        <aside id="elementPanel" class="element-panel" aria-live="polite"></aside>
+      </section>
+
+      <section class="study-grid page-panel" data-page-panel="elements">
+        <article class="study-panel">
+          <div class="section-title compact">
+            <h2>Atomic Calculator</h2>
+            <p>Use mass number to find subatomic particles.</p>
+          </div>
+          <div class="calculator">
+            <label for="calcElement">Element</label>
+            <select id="calcElement"></select>
+            <label for="massNumber">Mass number</label>
+            <input id="massNumber" type="number" min="1" value="1">
+            <div id="calcOutput" class="calc-output"></div>
+          </div>
+        </article>
+
+        <article class="study-panel">
+          <div class="section-title compact">
+            <h2>Valency Helper</h2>
+            <p>Fast rule for common main-group elements.</p>
+          </div>
+          <div class="calculator">
+            <label for="valencyElement">Element</label>
+            <select id="valencyElement"></select>
+            <div id="valencyOutput" class="calc-output"></div>
+          </div>
+        </article>
+      </section>
+
+      <section id="definitions" class="page-panel hidden-section" data-page-panel="definitions">
+        <div class="section-title">
+          <h2>Definitions</h2>
+          <p>Click a topic for a clear meaning, example, common mistake, and deeper explanation.</p>
+        </div>
+        <div class="reader-layout">
+          <div id="conceptGrid" class="concept-grid"></div>
+          <article id="conceptDetail" class="detail-reader"></article>
+        </div>
+      </section>
+
+      <section id="howto" class="page-panel hidden-section" data-page-panel="howto">
+        <div class="section-title">
+          <h2>How To Calculate</h2>
+          <p>Step-by-step methods for common chemistry questions.</p>
+        </div>
+        <div class="reader-layout">
+          <div id="methodGrid" class="method-grid topic-list"></div>
+          <article id="methodDetail" class="detail-reader"></article>
+        </div>
+      </section>
+
+      <section id="bonds" class="page-panel hidden-section" data-page-panel="bonds">
+        <div class="section-title">
+          <h2>Bonds</h2>
+          <p>Types of bonding, how to identify them, and examples.</p>
+        </div>
+        <div class="reader-layout">
+          <div id="bondGrid" class="bond-grid topic-list"></div>
+          <article id="bondDetail" class="detail-reader"></article>
+        </div>
+      </section>
+
+      <section id="rules" class="page-panel hidden-section" data-page-panel="rules">
+        <div class="section-title">
+          <h2>Rules And Principles</h2>
+          <p>The important rules used in configurations, valency, and formulas.</p>
+        </div>
+        <div id="ruleGrid" class="rule-grid"></div>
+      </section>
+
+      <section id="exceptions" class="page-panel hidden-section" data-page-panel="exceptions">
+        <div class="section-title">
+          <h2>Important Exceptions</h2>
+          <p>Special cases where the usual shortcut can give the wrong answer.</p>
+        </div>
+        <div id="exceptionGrid" class="exception-grid"></div>
+      </section>
+
+      <section id="diagrams" class="page-panel hidden-section" data-page-panel="diagrams">
+        <div class="section-title">
+          <h2>Visual Diagrams</h2>
+          <p>Simple diagrams for atom structure, orbitals, bonds, and notation.</p>
+        </div>
+        <div class="diagram-grid">
+          <article class="diagram-card">
+            <h3>Atom With Shells</h3>
+            <div class="atom-diagram" aria-label="Atom diagram">
+              <span class="nucleus">p+n</span>
+              <span class="orbit orbit-1"></span>
+              <span class="orbit orbit-2"></span>
+              <span class="electron e1"></span>
+              <span class="electron e2"></span>
+              <span class="electron e3"></span>
+            </div>
+            <p>K, L, M, N shells are energy levels around the nucleus.</p>
+          </article>
+
+          <article class="diagram-card">
+            <h3>Orbital Shapes</h3>
+            <div class="orbital-atlas" aria-label="Orbital shape diagrams">
+              <div class="orbital-cell">
+                <div class="axis"><span class="axis-x"></span><span class="axis-y"></span></div>
+                <span class="orbital-s"></span>
+                <b>1s</b>
+              </div>
+              <div class="orbital-cell">
+                <div class="axis"><span class="axis-x"></span><span class="axis-y"></span></div>
+                <span class="orbital-p vertical"><i></i><em></em></span>
+                <b>2p<sub>z</sub></b>
+              </div>
+              <div class="orbital-cell">
+                <div class="axis"><span class="axis-x"></span><span class="axis-y"></span></div>
+                <span class="orbital-p horizontal"><i></i><em></em></span>
+                <b>2p<sub>x</sub></b>
+              </div>
+              <div class="orbital-cell">
+                <div class="axis diagonal"><span class="axis-x"></span><span class="axis-y"></span></div>
+                <span class="orbital-p diagonal-p"><i></i><em></em></span>
+                <b>2p<sub>y</sub></b>
+              </div>
+              <div class="orbital-cell">
+                <div class="axis"><span class="axis-x"></span><span class="axis-y"></span></div>
+                <span class="orbital-d clover"><i></i><em></em><strong></strong><small></small></span>
+                <b>3d<sub>xy</sub></b>
+              </div>
+              <div class="orbital-cell">
+                <div class="axis"><span class="axis-x"></span><span class="axis-y"></span></div>
+                <span class="orbital-d dz"><i></i><em></em><strong></strong></span>
+                <b>3d<sub>z2</sub></b>
+              </div>
+            </div>
+            <p><strong>s</strong> orbitals are spherical. <strong>p</strong> orbitals are dumbbell-shaped and point in different directions. <strong>d</strong> orbitals are more complex; many are clover-shaped, while d<sub>z2</sub> has two lobes with a ring-like middle region.</p>
+          </article>
+
+          <article class="diagram-card">
+            <h3>Orbital Box Notation</h3>
+            <div class="box-notation">
+              <span>1s <b>&uarr;&darr;</b></span>
+              <span>2s <b>&uarr;&darr;</b></span>
+              <span>2p <b>&uarr;</b><b>&uarr;</b><b>&uarr;</b></span>
+            </div>
+            <p>Each box is one orbital. Up arrow means +1/2 and down arrow means -1/2.</p>
+          </article>
+
+          <article class="diagram-card">
+            <h3>Bonding: Transfer vs Sharing</h3>
+            <div class="bond-compare">
+              <div class="bond-diagram">
+                <span>Na</span>
+                <b>e- transfer</b>
+                <span>Cl</span>
+              </div>
+              <div class="bond-diagram covalent">
+                <span>H</span>
+                <b>shared pair</b>
+                <span>H</span>
+              </div>
+            </div>
+            <p>Ionic bonding transfers electrons. Covalent bonding shares electrons.</p>
+          </article>
+
+          <article class="diagram-card">
+            <h3>K L M N Shell Capacity</h3>
+            <div class="capacity-diagram">
+              <span>K<small>2</small></span>
+              <span>L<small>8</small></span>
+              <span>M<small>18</small></span>
+              <span>N<small>32</small></span>
+            </div>
+            <p>Maximum electrons in a shell follow 2n<sup>2</sup>.</p>
+          </article>
+
+          <article class="diagram-card">
+            <h3>Subshell Capacity</h3>
+            <div class="capacity-diagram subshells-big">
+              <span>s<small>2</small></span>
+              <span>p<small>6</small></span>
+              <span>d<small>10</small></span>
+              <span>f<small>14</small></span>
+            </div>
+            <p>s has 1 orbital, p has 3, d has 5, and f has 7.</p>
+          </article>
+
+          <article class="diagram-card">
+            <h3>Quantum Address Map</h3>
+            <div class="quantum-map">
+              <span>n: shell</span>
+              <span>l: subshell</span>
+              <span>m_l: orbital</span>
+              <span>m_s: spin</span>
+            </div>
+            <p>Example: (2, 1, 0, +1/2) tells the electron address.</p>
+          </article>
+
+          <article class="diagram-card">
+            <h3>Isotopes</h3>
+            <div class="isotope-visual">
+              <span><sup>12</sup><sub>6</sub>C</span>
+              <b>same 6 protons</b>
+              <span><sup>14</sup><sub>6</sub>C</span>
+            </div>
+            <p>Same element, same protons, different neutrons.</p>
+          </article>
+
+          <article class="diagram-card">
+            <h3>Ion Formation</h3>
+            <div class="ion-flow">
+              <span>Na</span><b>loses e-</b><span>Na+</span>
+              <span>Cl</span><b>gains e-</b><span>Cl-</span>
+            </div>
+            <p>Losing electrons forms cations. Gaining electrons forms anions.</p>
+          </article>
+
+          <article class="diagram-card">
+            <h3>Lewis Dots</h3>
+            <div class="lewis-row">
+              <span>Na&middot;</span>
+              <span>&middot;Mg&middot;</span>
+              <span>:Cl&middot;</span>
+            </div>
+            <p>Lewis symbols show valence electrons as dots.</p>
+          </article>
+
+          <article class="diagram-card">
+            <h3>Criss-Cross Formula</h3>
+            <div class="formula-flow">
+              <span>Mg<sup>2+</sup></span>
+              <span>Cl<sup>-</sup></span>
+              <b>MgCl<sub>2</sub></b>
+            </div>
+            <p>Valencies or charges become subscripts, then simplify if possible.</p>
+          </article>
+
+          <article class="diagram-card">
+            <h3>Oxidation Number</h3>
+            <div class="equation-visual">
+              <span>H<sub>2</sub>SO<sub>4</sub></span>
+              <b>2(+1) + S + 4(-2) = 0</b>
+              <strong>S = +6</strong>
+            </div>
+            <p>The sum of oxidation numbers equals the total charge.</p>
+          </article>
+
+          <article class="diagram-card">
+            <h3>Periodic Trends</h3>
+            <div class="trend-visual">
+              <span>atomic radius increases down</span>
+              <b>electronegativity increases right/up</b>
+            </div>
+            <p>Trends help predict size, attraction for electrons, and reactivity.</p>
+          </article>
+
+          <article class="diagram-card">
+            <h3>Hydrogen Bond</h3>
+            <div class="hbond-visual">
+              <span>H-O</span>
+              <b>dotted attraction</b>
+              <span>H-O</span>
+            </div>
+            <p>Hydrogen bonding is attraction between molecules, not a full covalent bond.</p>
+          </article>
+
+          <article class="diagram-card">
+            <h3>Metallic Bond</h3>
+            <div class="metal-visual">
+              <span>M+</span><span>M+</span><span>M+</span>
+              <b>moving electrons</b>
+            </div>
+            <p>Metals conduct because electrons can move through the structure.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="formula" class="page-panel hidden-section" data-page-panel="formula">
+        <div class="section-title">
+          <h2>Formula Diagram Generator</h2>
+          <p>Type a common school-level formula to see a simplified bonding diagram.</p>
+        </div>
+        <div class="generator-panel">
+          <div class="calculator">
+            <label for="formulaInput">Chemical formula</label>
+            <input id="formulaInput" type="text" placeholder="Try CH4, O2, CO2, H2O, NH3, NaCl, MgO, FeSO4">
+            <button id="drawFormula" class="primary-action" type="button">Generate diagram</button>
+          </div>
+          <article id="formulaOutput" class="detail-reader formula-output"></article>
+        </div>
+      </section>
+
+      <section id="quiz" class="page-panel hidden-section" data-page-panel="quiz">
+        <div class="section-title">
+          <h2>Quiz</h2>
+          <p>Practice questions based on this app's elements, definitions, bonds, calculations, and exceptions.</p>
+        </div>
+        <div class="quiz-panel">
+          <article id="quizCard" class="detail-reader"></article>
+          <div class="quiz-actions">
+            <button id="nextQuestion" class="primary-action" type="button">Next question</button>
+            <button id="resetQuiz" class="secondary-action" type="button">Reset score</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="chatbot" class="page-panel hidden-section" data-page-panel="chatbot">
+        <div class="section-title">
+          <h2>Ask Chemistry</h2>
+          <p>Offline study helper that answers from the information inside this app.</p>
+        </div>
+        <div class="chat-panel">
+          <div id="chatLog" class="chat-log"></div>
+          <div class="chat-input-row">
+            <input id="chatInput" type="text" placeholder="Ask about oxygen, valency, oxidation number, ionic bond...">
+            <button id="askButton" class="primary-action" type="button">Ask</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
